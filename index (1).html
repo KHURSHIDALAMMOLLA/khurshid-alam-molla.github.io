@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khurshid Alam Molla — Data Analyst Portfolio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --navy: #1B3A6B;
+      --navy-light: #E6F1FB;
+      --navy-mid: #185FA5;
+      --text-primary: #1a1a1a;
+      --text-secondary: #555;
+      --text-muted: #888;
+      --bg: #ffffff;
+      --bg-secondary: #f5f6f8;
+      --border: #e0e2e6;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text-primary); background: var(--bg); line-height: 1.6; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 3rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 100; }
+    .nav-name { font-size: 16px; font-weight: 600; color: var(--navy); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; }
+    .nav-links a:hover { color: var(--navy); }
+    .hero { max-width: 900px; margin: 0 auto; padding: 4rem 3rem 3rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 3rem; }
+    .hero-text { flex: 1; }
+    .hero-photo { flex-shrink: 0; }
+    .hero-photo img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; object-position: center top; border: 4px solid var(--navy-light); box-shadow: 0 4px 20px rgba(27,58,107,0.15); }
+    .hero-tag { font-size: 12px; font-weight: 600; color: var(--navy); background: var(--navy-light); padding: 4px 14px; border-radius: 20px; display: inline-block; margin-bottom: 1.25rem; letter-spacing: 0.02em; }
+    .hero h1 { font-size: 40px; font-weight: 600; color: var(--navy); line-height: 1.15; margin-bottom: 1rem; }
+    .hero-sub { font-size: 15px; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary { background: var(--navy); color: #fff; border: none; padding: 11px 22px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; }
+    .btn-primary:hover { background: #142d55; }
+    .btn-outline { background: transparent; color: var(--navy); border: 1px solid var(--navy); padding: 11px 22px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; }
+    .btn-outline:hover { background: var(--navy-light); }
+    .section { max-width: 900px; margin: 0 auto; padding: 2.5rem 3rem; border-bottom: 1px solid var(--border); }
+    .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 1.5rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .skill-card { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1rem 1.125rem; }
+    .skill-icon { font-size: 20px; color: var(--navy); margin-bottom: 8px; }
+    .skill-name { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+    .skill-detail { font-size: 11px; color: var(--text-secondary); line-height: 1.5; }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .project-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; transition: border-color 0.15s; }
+    .project-card:hover { border-color: var(--navy); }
+    .project-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+    .project-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .badge-coming { font-size: 10px; padding: 2px 10px; border-radius: 10px; background: var(--bg-secondary); color: var(--text-muted); white-space: nowrap; }
+    .badge-progress { font-size: 10px; padding: 2px 10px; border-radius: 10px; background: #faeeda; color: #854F0B; white-space: nowrap; }
+    .project-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.875rem; }
+    .project-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag { font-size: 10px; padding: 2px 10px; border-radius: 10px; background: var(--navy-light); color: var(--navy-mid); font-weight: 500; }
+    .project-link { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-muted); margin-top: 0.875rem; text-decoration: none; }
+    .project-link:hover { color: var(--navy); }
+    .exp-list { display: flex; flex-direction: column; gap: 1.75rem; }
+    .exp-item { display: flex; gap: 1rem; }
+    .exp-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 5px; }
+    .exp-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--navy); flex-shrink: 0; }
+    .exp-line-v { width: 1px; background: var(--border); flex: 1; margin-top: 6px; }
+    .exp-role { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .exp-company { font-size: 13px; color: var(--navy); margin: 2px 0; font-weight: 500; }
+    .exp-period { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+    .exp-bullets { padding-left: 1.1rem; }
+    .exp-bullets li { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 4px; }
+    .edu-list { display: flex; flex-direction: column; gap: 10px; }
+    .edu-item { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1.125rem 1.25rem; }
+    .edu-degree { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; }
+    .edu-school { font-size: 13px; color: var(--navy); font-weight: 500; margin-bottom: 3px; }
+    .edu-meta { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .cert-list { display: flex; flex-direction: column; gap: 10px; }
+    .cert-item { display: flex; align-items: center; gap: 12px; background: var(--bg-secondary); border-radius: var(--radius-md); padding: 0.875rem 1.125rem; }
+    .cert-icon { font-size: 20px; color: var(--navy); flex-shrink: 0; }
+    .cert-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .cert-sub { font-size: 11px; color: var(--text-muted); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .contact-item { display: flex; align-items: center; gap: 12px; background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1rem 1.125rem; text-decoration: none; color: inherit; }
+    .contact-item:hover { background: var(--navy-light); }
+    .contact-item i { font-size: 20px; color: var(--navy); }
+    .contact-label { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+    .contact-value { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+    footer { max-width: 900px; margin: 0 auto; padding: 2rem 3rem; text-align: center; }
+    .footer-text { font-size: 12px; color: var(--text-muted); }
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .hero { flex-direction: column-reverse; gap: 1.5rem; padding: 2rem 1.25rem; }
+      .hero-photo img { width: 120px; height: 120px; }
+      .hero h1 { font-size: 28px; }
+      .section, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Khurshid Alam Molla</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <span class="hero-tag">Open to work — Entry-level Data Analyst</span>
+    <h1>Turning numbers<br>into decisions</h1>
+    <p class="hero-sub">M.Sc. Applied Mathematics · University of Calcutta<br>Transitioning into Data Analytics with Python, SQL &amp; Excel</p>
+    <div class="hero-btns">
+      <a href="mailto:ka915484@gmail.com" class="btn-primary"><i class="ti ti-mail"></i> Get in touch</a>
+      <a href="https://linkedin.com/in/khurshid-alam-molla" target="_blank" class="btn-outline"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+      <a href="https://github.com/khurshid-alam-molla" target="_blank" class="btn-outline"><i class="ti ti-brand-github"></i> GitHub</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="MY_PHOTO.png" alt="Khurshid Alam Molla" />
+  </div>
+</div>
+
+<div class="section" id="skills">
+  <p class="section-label">Technical skills</p>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-icon"><i class="ti ti-brand-python"></i></div><div class="skill-name">Python</div><div class="skill-detail">pandas, NumPy, Matplotlib — data cleaning, EDA, visualisation</div></div>
+    <div class="skill-card"><div class="skill-icon"><i class="ti ti-database"></i></div><div class="skill-name">SQL</div><div class="skill-detail">MySQL — SELECT, JOIN, GROUP BY, subqueries, aggregations</div></div>
+    <div class="skill-card"><div class="skill-icon"><i class="ti ti-table"></i></div><div class="skill-name">Excel</div><div class="skill-detail">VLOOKUP, pivot tables, KPI dashboards, conditional formatting</div></div>
+    <div class="skill-card"><div class="skill-icon"><i class="ti ti-math"></i></div><div class="skill-name">Mathematics</div><div class="skill-detail">Statistics, Linear Algebra, Calculus, Numerical Methods, Operations Research</div></div>
+    <div class="skill-card"><div class="skill-icon"><i class="ti ti-git-branch"></i></div><div class="skill-name">Tools</div><div class="skill-detail">Git, Jupyter Notebook, Microsoft Office Suite</div></div>
+    <div class="skill-card"><div class="skill-icon"><i class="ti ti-language"></i></div><div class="skill-name">Languages</div><div class="skill-detail">English (Fluent) · Bengali (Native) · Hindi (Proficient)</div></div>
+  </div>
+</div>
+
+<div class="section" id="projects">
+  <p class="section-label">Projects</p>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-top"><div class="project-title">EDA Portfolio Project #1</div><span class="badge-progress">In progress</span></div>
+      <p class="project-desc">Exploratory data analysis on a real-world dataset — end-to-end data cleaning, analysis, and visualisation using Python.</p>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Matplotlib</span><span class="tag">EDA</span></div>
+      <a class="project-link" href="#"><i class="ti ti-brand-github"></i> GitHub link coming soon</a>
+    </div>
+    <div class="project-card">
+      <div class="project-top"><div class="project-title">SQL Analysis Project #2</div><span class="badge-coming">Planned</span></div>
+      <p class="project-desc">SQL-based business data analysis — aggregations, joins, and actionable insight generation from structured datasets.</p>
+      <div class="project-tags"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Data Analysis</span></div>
+      <a class="project-link" href="#"><i class="ti ti-brand-github"></i> GitHub link coming soon</a>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="experience">
+  <p class="section-label">Experience</p>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div class="exp-dot-col"><div class="exp-dot"></div><div class="exp-line-v"></div></div>
+      <div>
+        <div class="exp-role">Agency Development Manager</div>
+        <div class="exp-company">SBI Life Insurance</div>
+        <div class="exp-period">Feb 2025 – Nov 2025 · Kolkata</div>
+        <ul class="exp-bullets">
+          <li>Built Excel KPI dashboards tracking 10+ advisors; improved bottom-quartile output by ~30% within two months.</li>
+          <li>Recruited and managed advisor team who met quarterly revenue targets within the first full cycle.</li>
+          <li>Maintained 100% IRDAI compliance — zero violations during entire tenure.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot-col"><div class="exp-dot"></div></div>
+      <div>
+        <div class="exp-role">Self-Directed Upskilling — Data Analytics</div>
+        <div class="exp-company">IIT Roorkee Certified Programme</div>
+        <div class="exp-period">Dec 2025 – Present · Kolkata</div>
+        <ul class="exp-bullets">
+          <li>Enrolled in a structured programme covering Python, SQL, NumPy, OOP, statistics, and data visualisation.</li>
+          <li>Practising end-to-end data workflows using pandas and Matplotlib.</li>
+          <li>Building first independent portfolio project applying skills to a real-world dataset.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="education">
+  <p class="section-label">Education</p>
+  <div class="edu-list">
+    <div class="edu-item">
+      <div class="edu-degree">M.Sc. — Applied Mathematics &nbsp;(6.7 CGPA)</div>
+      <div class="edu-school">University of Calcutta</div>
+      <div class="edu-meta">Specialisation: Mathematical Modelling &amp; Computational Methods · Nov 2023 – Aug 2025</div>
+      <div class="edu-meta">Thesis: Computational modelling of relativistic differential equations using C — built numerical solvers for special relativity problems.</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-degree">B.Sc. — Mathematics Honours &nbsp;(7.9 CGPA)</div>
+      <div class="edu-school">Asutosh College, University of Calcutta</div>
+      <div class="edu-meta">Calculus, Linear Algebra, Real Analysis, Statistics, Numerical Methods · Nov 2019 – Jul 2023</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">Certifications &amp; achievements</p>
+  <div class="cert-list">
+    <div class="cert-item">
+      <i class="ti ti-certificate cert-icon"></i>
+      <div>
+        <div class="cert-title">Data Analytics Programme — IIT Roorkee &nbsp;<span style="font-size:11px;color:#854F0B;background:#faeeda;padding:2px 8px;border-radius:10px;font-weight:500;">In Progress</span></div>
+        <div class="cert-sub">Python · SQL · NumPy · OOP · Data Visualisation · Business Intelligence</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <i class="ti ti-award cert-icon"></i>
+      <div>
+        <div class="cert-title">Taekwondo — State-Level Certificate</div>
+        <div class="cert-sub">West Bengal · discipline and competitive performance under pressure</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="contact">
+  <p class="section-label">Contact</p>
+  <div class="contact-grid">
+    <a class="contact-item" href="tel:+916297286069"><i class="ti ti-phone"></i><div><div class="contact-label">Phone</div><div class="contact-value">+91 6297286069</div></div></a>
+    <a class="contact-item" href="mailto:ka915484@gmail.com"><i class="ti ti-mail"></i><div><div class="contact-label">Email</div><div class="contact-value">ka915484@gmail.com</div></div></a>
+    <a class="contact-item" href="https://linkedin.com/in/khurshid-alam-molla" target="_blank"><i class="ti ti-brand-linkedin"></i><div><div class="contact-label">LinkedIn</div><div class="contact-value">khurshid-alam-molla</div></div></a>
+    <a class="contact-item" href="https://github.com/khurshid-alam-molla" target="_blank"><i class="ti ti-brand-github"></i><div><div class="contact-label">GitHub</div><div class="contact-value">khurshid-alam-molla</div></div></a>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-text">Khurshid Alam Molla · Open to entry-level Data Analyst / Business Analyst roles · Available immediately</p>
+</footer>
+
+</body>
+</html>
